@@ -10,7 +10,7 @@ class AppColors {
     // Superficies elevadas e hover.
     static const Color surface = Color(0xFF24382B);
     // Verde principal - Botões e destaques
-    static const Color destaque = Color(0xFF70C98B);
+    static const Color highlight = Color(0xFF70C98B);
     // Verde limão - acentos e notificações.
     static const Color accent = Color(0xFFB5E48C);
     // Texto principal utiliza um branco.

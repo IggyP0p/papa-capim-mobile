@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../style/app_theme.dart';
+import 'app_icon.dart';
+
 class Navbar extends StatefulWidget {
     const Navbar({super.key});
 
@@ -8,14 +11,48 @@ class Navbar extends StatefulWidget {
 }
 
 class _NavbarState extends State<Navbar> {
-    @override
 
+    @override
     Widget build(BuildContext context) {
         return Container(
             height: 70,
             width: double.infinity,
-            child: Center(
-                child: Text('Navbar'),
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(
+                border: Border(
+                    top: BorderSide(
+                        color: Colors.grey,
+                        width: 1,
+                        style: BorderStyle.solid,
+                    ),
+                ),
+            ),
+            padding: const EdgeInsets.only(
+                top: 10,
+                bottom: 25,
+                left: 30,
+                right: 30,
+                ),
+            child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                    AppIcon(
+                        asset: 'assets/svg/home.svg',
+                        size: 27,
+                    ),
+                    AppIcon(
+                        asset: 'assets/svg/search.svg',
+                        size: 27,
+                    ),
+                    AppIcon(
+                        asset: 'assets/svg/notify.svg',
+                        size: 27,
+                    ),
+                    AppIcon(
+                        asset: 'assets/svg/message.svg',
+                        size: 27,
+                    ),
+                ],
             ),
         );
     }

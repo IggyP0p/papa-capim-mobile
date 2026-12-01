@@ -11,6 +11,7 @@ class Navbar extends StatefulWidget {
 }
 
 class _NavbarState extends State<Navbar> {
+    int _selectedIndex = 0;
 
     @override
     Widget build(BuildContext context) {
@@ -36,21 +37,29 @@ class _NavbarState extends State<Navbar> {
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                    AppIcon(
-                        asset: 'assets/svg/home.svg',
-                        size: 27,
+                    IconButton(
+                      icon: AppIcon(asset:'assets/svg/home.svg', size:30),
+                      onPressed: () => {
+                          Navigator.pushReplacementNamed(context, '/home')
+                      },
                     ),
-                    AppIcon(
-                        asset: 'assets/svg/search.svg',
-                        size: 27,
+                    IconButton(
+                      icon: AppIcon(asset:'assets/svg/search.svg', size:30),
+                      onPressed: () => {
+                          Navigator.pushReplacementNamed(context, '/search')
+                      },
                     ),
-                    AppIcon(
-                        asset: 'assets/svg/notify.svg',
-                        size: 27,
+                    IconButton(
+                      icon: AppIcon(asset:'assets/svg/notify.svg', size:30),
+                      onPressed: () => {
+                          Navigator.pushReplacementNamed(context, '/notifications')
+                      },
                     ),
-                    AppIcon(
-                        asset: 'assets/svg/message.svg',
-                        size: 27,
+                    IconButton(
+                      icon: AppIcon(asset:'assets/svg/message.svg', size:30),
+                      onPressed: () => {
+                        Navigator.pushReplacementNamed(context, '/chat')
+                      },
                     ),
                 ],
             ),

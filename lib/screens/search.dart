@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../system/routes.dart';
+import '../widgets/app_bar.dart';
 import '../widgets/nav_bar.dart';
 
 class SearchPage extends StatelessWidget {
@@ -9,7 +10,7 @@ class SearchPage extends StatelessWidget {
     @override
     Widget build(BuildContext context) {
         return Scaffold(
-            appBar: AppBar(title: const Text('Search')),
+            appBar: CustomAppBar(),
             body: Center(
                 child: ElevatedButton(
                     onPressed: () {

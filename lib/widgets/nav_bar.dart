@@ -33,33 +33,33 @@ class _NavbarState extends State<Navbar> {
                 bottom: 25,
                 left: 30,
                 right: 30,
-                ),
+            ),
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                     IconButton(
-                      icon: AppIcon(asset:'assets/svg/home.svg', size:30),
-                      onPressed: () => {
-                          Navigator.pushReplacementNamed(context, '/home')
-                      },
+                        icon: AppIcon(asset:'assets/svg/home.svg', size:30),
+                        onPressed: () => {
+                            Navigator.pushReplacementNamed(context, '/home')
+                        },
                     ),
                     IconButton(
-                      icon: AppIcon(asset:'assets/svg/search.svg', size:30),
-                      onPressed: () => {
-                          Navigator.pushReplacementNamed(context, '/search')
-                      },
+                        icon: AppIcon(asset:'assets/svg/search.svg', size:30),
+                        onPressed: () => {
+                            Navigator.pushReplacementNamed(context, '/search')
+                        },
                     ),
                     IconButton(
-                      icon: AppIcon(asset:'assets/svg/notify.svg', size:30),
-                      onPressed: () => {
-                          Navigator.pushReplacementNamed(context, '/notifications')
-                      },
+                        icon: AppIcon(asset:'assets/svg/notify.svg', size:30),
+                        onPressed: () => {
+                            Navigator.pushReplacementNamed(context, '/notifications')
+                        },
                     ),
                     IconButton(
-                      icon: AppIcon(asset:'assets/svg/message.svg', size:30),
-                      onPressed: () => {
-                        Navigator.pushReplacementNamed(context, '/chat')
-                      },
+                        icon: AppIcon(asset:'assets/svg/message.svg', size:30),
+                        onPressed: () => {
+                            Navigator.pushReplacementNamed(context, '/chat')
+                        },
                     ),
                 ],
             ),

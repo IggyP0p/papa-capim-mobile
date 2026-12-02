@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../system/routes.dart';
+import '../widgets/app_bar.dart';
 import '../widgets/nav_bar.dart';
 
 class HomePage extends StatelessWidget {
@@ -9,10 +10,7 @@ class HomePage extends StatelessWidget {
     @override
     Widget build(BuildContext context) {
         return Scaffold(
-            appBar: AppBar(
-                title: const Text('Home'),
-                automaticallyImplyLeading: false,
-            ),
+            appBar: CustomAppBar(),
             body: Center(
                 child: Counter(),
             ),
@@ -20,7 +18,6 @@ class HomePage extends StatelessWidget {
         );
     }
 }
-
 
 class Counter extends StatefulWidget {
     Counter({super.key});

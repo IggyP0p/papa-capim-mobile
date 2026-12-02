@@ -17,4 +17,5 @@ class Routes {
             '/chat': (BuildContext context) => const ChatPage(),
         };
     }
+
 }

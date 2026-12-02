@@ -10,7 +10,7 @@ class AppIcon extends StatelessWidget {
         super.key,
         required this.asset,
         this.size = 24,
-        this.color = Colors.white,
+        this.color = Colors.green,
     });
 
     @override

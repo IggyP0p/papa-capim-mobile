@@ -17,9 +17,7 @@ class myApp extends StatelessWidget {
             theme: AppTheme.darkTheme,
             debugShowCheckedModeBanner: false,
             routes: Routes.routes(),
-            //onGenerateRoute: (settings) => Routes.onGenerateRoute(settings),
-            //onUnknownRoute: (settings) => Routes.onUnknownRoute(settings),
-            initialRoute: '/', // TODO: Adicionar uma Splash page
+            initialRoute: '/',
         );
     }
 }

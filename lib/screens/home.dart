@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../api/tweets.dart';
 import '../system/routes.dart';
 import '../widgets/app_bar.dart';
 import '../widgets/nav_bar.dart';
-import '../widgets/app_icon.dart';
+import '../widgets/tweet.dart';
 
 class HomePage extends StatelessWidget {
     const HomePage({super.key});
@@ -12,19 +13,55 @@ class HomePage extends StatelessWidget {
     Widget build(BuildContext context) {
         return Scaffold(
             appBar: CustomAppBar(),
-            body: SingleChildScrollView(       // TODO: Trocar para um ListView.builder depois
-                scrollDirection: Axis.vertical,
-                child: Column(
-                    children: [
-                        AbasSuperiores(),
-                        Tweet(),
-                        Tweet(),
-                        Tweet(),
-                        Tweet(),
-                        Tweet(),
-                        Tweet(),
-                    ]
-                ),
+            body: Column(
+                children: [
+                    AbasSuperiores(),
+                    Expanded(
+                        // Carregando os tweets de um json através do FutureBuilder
+                        child: FutureBuilder<List<Tweet>>(
+                            future: carregarTweets(),
+
+                            builder: (context, snapshot) {
+                                // Se caso estiver carregando
+                                if (snapshot.connectionState == ConnectionState.waiting) {
+                                    return const Center(
+                                        child: CircularProgressIndicator(),
+                                    );
+                                }
+                                // Caso dê algum erro
+                                if (snapshot.hasError) {
+                                    print('Erro: ${snapshot.error}');
+                                    print('StackTrace: ${snapshot.stackTrace}');
+
+                                    return const Center(
+                                        child: Text('Erro ao carregar'),
+                                    );
+                                }
+
+                                final tweets = snapshot.data ?? [];
+
+                                return ListView.builder(
+                                    itemCount: tweets.length,
+
+                                    itemBuilder: (context, index) {
+                                        final tweet = tweets[index];
+
+                                        return Tweet(
+                                            userName: tweet.userName,
+                                            userId: tweet.userId,
+                                            description: tweet.description,
+                                            imageUrl: tweet.imageUrl,
+                                            comments_number: tweet.comments_number,
+                                            retweets_number: tweet.retweets_number,
+                                            likes_number: tweet.likes_number,
+                                            views_number: tweet.views_number,
+                                        );
+                                    },
+                                );
+                            },
+                        ),
+                    ),
+                ],
             ),
             bottomNavigationBar: const Navbar(),
         );
@@ -132,169 +169,6 @@ class _AbasSuperioresState extends State<AbasSuperiores> {
                                     ),
                                 ),
                             ),
-                        ),
-                    ),
-                ],
-            ),
-        );
-    }
-}
-
-class Tweet extends StatelessWidget {
-    const Tweet({super.key});
-
-    @override
-    Widget build(BuildContext context) {
-        // Container pai do Tweet, aqui é definido tamanho e estilização
-        return Container(
-            width: double.infinity,
-            decoration: const BoxDecoration(
-                border: Border(
-                    bottom: BorderSide(
-                        color: Color.fromRGBO(128, 128, 128, 0.3),
-                        width: 1,
-                        style: BorderStyle.solid,
-                    ),
-                ) ,
-            ),
-            padding: const EdgeInsets.only(
-                top: 10,
-                bottom: 10,
-                right: 20,
-                left: 20,
-            ),
-            // Coluna organizando conteúdo do Tweet
-            child: Column(
-                spacing: 5,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                    // Imagem do Perfil e informações como userName, userId e tempo do tweet.
-                    Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 10,
-                        children: [
-                            CircleAvatar(
-                                radius: 18,
-                                backgroundImage: AssetImage('assets/img/default_user_image.webp'),
-                            ),
-                            Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                    Text(
-                                        'Username',
-                                        style: TextStyle(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                        ),
-                                    ),
-                                    Text(
-                                        '@User',
-                                        style: TextStyle(
-                                            fontSize: 13,
-                                        )
-                                    ),
-                                ],
-                            ),
-                            Spacer(),
-                            Text('2h'),
-                        ],
-                    ),
-                    // Conteiner do Conteúdo do Tweet: Pode ser Texto ou Imagem ou Text e Imagem.
-                    // TODO: Colocar um texto, Adicionar opções de ou um ou outro ou os dois.
-                    Container(
-                        constraints: BoxConstraints(
-                            minWidth: double.infinity,
-                            maxHeight: 200,
-                        ),
-                        margin: const EdgeInsets.only(
-                            left: 45,
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(18),
-                            border: Border.all(
-                                width: 1,
-                            )
-                        ),
-                        child: Image.asset(
-                            'assets/img/papa_capim_logo.jpg',
-                            fit: BoxFit.cover,
-                        ),
-                    ),
-                    // Métricas do Tweet, sendo elas, likes, comentários, Views.
-                    Container(
-                        padding: const EdgeInsets.all(0),
-                        margin: const EdgeInsets.only(
-                            left: 45,
-                        ),
-                        child: Row(
-                            spacing: 20,
-                            children: [
-                                InkWell(
-                                    onTap: () {},
-                                    child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                            AppIcon(asset: 'assets/svg/comment.svg', size: 14),
-                                            SizedBox(width: 4),
-                                            Text(
-                                                '37',
-                                                style: TextStyle(
-                                                    fontSize: 12,
-                                                )
-                                            ),
-                                        ],
-                                    ),
-                                ),
-                                InkWell(
-                                    onTap: () {},
-                                    child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                            AppIcon(asset: 'assets/svg/repeat.svg', size: 14),
-                                            SizedBox(width: 4),
-                                            Text(
-                                                '20',
-                                                style: TextStyle(
-                                                    fontSize: 12,
-                                                )
-                                            ),
-                                        ],
-                                    ),
-                                ),
-                                InkWell(
-                                    onTap: () {},
-                                    child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                            AppIcon(asset: 'assets/svg/heart.svg', size: 14),
-                                            SizedBox(width: 4),
-                                            Text(
-                                                '10',
-                                                style: TextStyle(
-                                                    fontSize: 12,
-                                                )
-                                            ),
-                                        ],
-                                    ),
-                                ),
-                                InkWell(
-                                    onTap: () {},
-                                    child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                            AppIcon(asset: 'assets/svg/views.svg', size: 14),
-                                            SizedBox(width: 4),
-                                            Text(
-                                                '120',
-                                                style: TextStyle(
-                                                    fontSize: 12,
-                                                )
-                                            ),
-                                        ],
-                                    ),
-                                ),
-                            ],
                         ),
                     ),
                 ],

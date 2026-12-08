@@ -5,6 +5,7 @@ import '../system/routes.dart';
 import '../widgets/app_bar.dart';
 import '../widgets/nav_bar.dart';
 import '../widgets/tweet.dart';
+import '../widgets/drawer.dart';
 
 class HomePage extends StatelessWidget {
     const HomePage({super.key});
@@ -13,6 +14,7 @@ class HomePage extends StatelessWidget {
     Widget build(BuildContext context) {
         return Scaffold(
             appBar: CustomAppBar(),
+            drawer: CustomDrawer(),
             body: Column(
                 children: [
                     AbasSuperiores(),

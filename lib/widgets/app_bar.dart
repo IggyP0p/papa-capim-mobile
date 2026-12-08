@@ -14,15 +14,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             height: 60,
             width: double.infinity,
             alignment: Alignment.center,
-            /*decoration: const BoxDecoration(
-                border: Border(
-                    bottom: BorderSide(
-                        color: Colors.white,
-                        width: 1,
-                        style: BorderStyle.solid,
-                    ),
-                ),
-                ),*/
             padding: const EdgeInsets.only(
                 top: 8,
                 bottom: 8,
@@ -41,7 +32,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                     IconButton(
                         icon: AppIcon(asset:'assets/svg/menu.svg', size:30),
                         onPressed: () => {
-                            Navigator.pushReplacementNamed(context, '/')
+                             Scaffold.of(context).openDrawer()
                         },
                     ),
                     Image.asset(

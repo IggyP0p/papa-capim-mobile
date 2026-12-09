@@ -40,13 +40,13 @@ class _NavbarState extends State<Navbar> {
                     IconButton(
                         icon: AppIcon(asset:'assets/svg/home.svg', size:30),
                         onPressed: () => {
-                            Navigator.pushReplacementNamed(context, '/home')
+                            Navigator.pushReplacementNamed(context, '/')
                         },
                     ),
                     IconButton(
                         icon: AppIcon(asset:'assets/svg/search.svg', size:30),
                         onPressed: () => {
-                            Navigator.pushReplacementNamed(context, '/search')
+                            Navigator.pushReplacementNamed(context, '/login')
                         },
                     ),
                     IconButton(

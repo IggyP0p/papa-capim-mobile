@@ -62,7 +62,9 @@ class LoginPage extends StatelessWidget {
                                     ),
                                 ),
                                 GestureDetector(
-                                    onTap: () {},
+                                    onTap: () {
+                                        Navigator.pushReplacementNamed(context, '/cadastro');
+                                    },
                                     child: const Text(
                                         'Cadastre-se',
                                         style: TextStyle(

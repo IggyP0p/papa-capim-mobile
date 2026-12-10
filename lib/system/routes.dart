@@ -17,6 +17,7 @@ class Routes {
         return {
             // Auth
             '/login': (BuildContext context) => const LoginPage(),
+            '/cadastro': (BuildContext context) => const RegisterPage(),
             // Principais areas de navegação
             '/': (BuildContext context) => const HomePage(),
             '/search': (BuildContext context) => const SearchPage(),
